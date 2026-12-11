@@ -1,0 +1,209 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>أين الرجبيون</title>
+<meta name="claude:search" content="جدول متابعة لثلاثين يوماً من أعمال شهر رجب. تعلّم ما أتممته من أعمال كل يوم، وتعدّ التسبيح والاستغفار، وترى كم بقي من أعمال اليوم. A 30-day Rajab worship tracker and checklist in Arabic.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* layout: today's remaining count first, then today's checklist, then the 30-day map */
+:root{--bg:#f6f2e6;--card:#fdfbf5;--ink:#1d2b2b;--muted:#5d6b69;--teal:#1d4a4a;--on-teal:#f3ead2;--gold:#9a7636;--line:#dcd5c0;--soft:#e7edea;--ui:'IBM Plex Sans Arabic',system-ui,sans-serif;--q:'Amiri','Traditional Arabic',serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e2224;--card:#142d2f;--ink:#efe8d4;--muted:#a9b9b4;--teal:#d9bd7e;--on-teal:#102527;--gold:#d9bd7e;--line:#2b4a4b;--soft:#1b393a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e2224;--card:#142d2f;--ink:#efe8d4;--muted:#a9b9b4;--teal:#d9bd7e;--on-teal:#102527;--gold:#d9bd7e;--line:#2b4a4b;--soft:#1b393a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--ui);direction:rtl}
+main{max-width:660px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font:700 2rem/1.4 var(--q);color:var(--teal);margin:0;text-align:center}
+h2{font-size:1rem;margin:8px 0 0;color:var(--gold)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--teal);color:var(--on-teal);border-radius:18px;padding:18px;text-align:center}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nav button{background:none;border:1px solid currentColor;border-radius:99px;padding:2px 14px;color:var(--on-teal)}
+.nav button:disabled{opacity:.35;cursor:default}
+.big{font-size:3.6rem;font-weight:700;line-height:1.3}
+.bar{height:8px;border-radius:9px;background:color-mix(in srgb,var(--on-teal) 25%,transparent);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--on-teal)}
+.banner{border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px}
+.banner button{background:var(--gold);color:var(--card);border:0;border-radius:99px;padding:2px 14px;margin-top:6px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.task>div{flex:1;min-width:0}
+.tick{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:none;font-weight:700;padding:0;margin-top:2px}
+.done .tick{background:var(--gold);color:var(--card)}
+.done .name{color:var(--muted);text-decoration:line-through}
+.name{font-weight:500}
+.sub{color:var(--muted);font-size:.86rem}
+.count{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.tap{background:var(--soft);border:1px solid var(--gold);border-radius:12px;padding:8px 22px;font-weight:700;touch-action:manipulation;user-select:none}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.85rem}
+summary{cursor:pointer;color:var(--gold);font-size:.9rem;margin-top:4px}
+.open{background:none;border:1px solid var(--gold);border-radius:99px;padding:3px 14px;margin-top:8px;margin-inline-end:8px;font-size:.9rem;color:var(--gold)}
+#viewer{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+.vbar{position:sticky;top:0;inset-inline:0;display:flex;justify-content:space-between;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+.vbar .open{margin:0}
+#imgs{max-width:660px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:8px}
+#imgs img{display:block;width:100%;height:auto;min-height:200px;border:1px solid var(--line);border-radius:8px}
+#imgs.zoom{max-width:none;width:180%;margin:0}
+.q{font:1.25rem/2.1 var(--q);background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0 0;white-space:pre-line}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 2px;text-align:center;min-width:0}
+.cell b{display:block;font-size:1.15rem}
+.cell span{display:block;font-size:.72rem;color:var(--muted)}
+.cell.sp{border-color:var(--gold);border-width:2px}
+.cell.full{background:var(--gold);color:var(--card)}
+.cell.full span{color:var(--card)}
+.cell.sel{outline:3px solid var(--teal);outline-offset:1px}
+label{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}
+select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+footer{color:var(--muted);font-size:.82rem;text-align:center}
+</style>
+<main>
+<h1>أين الرجبيون؟</h1>
+<section class="hero" aria-live="polite">
+ <div class="nav"><button id="prev">السابق</button><strong id="dayName"></strong><button id="next">التالي</button></div>
+ <div id="date"></div>
+ <div class="big" id="left"></div>
+ <div id="leftSub"></div>
+ <div class="bar"><i id="fill"></i></div>
+</section>
+<div id="banner" class="banner" hidden></div>
+<div id="tasks" style="display:flex;flex-direction:column;gap:10px"></div>
+<h2>خريطة الثلاثين يوماً</h2>
+<div class="sub">الرقم الصغير هو عدد الأعمال الباقية في اليوم. الإطار الذهبي يدل على أعمال خاصة.</div>
+<div class="grid" id="grid"></div>
+<div id="book"></div>
+<label>أول رجب:
+ <select id="start">
+  <option value="2026-12-11">الجمعة ١١ ديسمبر (إعلان مكتب السيد السيستاني)</option>
+  <option value="2026-12-10">الخميس ١٠ ديسمبر (السعودية ومصر)</option>
+ </select>
+</label>
+<footer><div id="saved"></div>الأعمال من كتيّب «أين الرجبيون؟»، تصميم وإعداد نور الهدى زراقط.</footer>
+</main>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="صفحات الكتيّب" hidden><div class="vbar"><button class="open" id="close">إغلاق</button><button class="open" id="zoom">تكبير</button></div><div id="imgs"></div></div>
+<script>
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const T=(id,name,sub,text,count)=>({id,name,sub,text,count});
+const daily=[
+T('sawm','الصوم، أو التسبيح بدلاً عنه','من لا يستطيع الصوم يسبّح ١٠٠ مرة. إن صمت فعلّم الدائرة.','سُبْحانَ الإِلٰهِ الجَليلِ، سُبْحانَ مَنْ لا يَنْبَغي التَّسْبيحُ إِلّا لَهُ، سُبْحانَ الأَعَزِّ الأَكْرَمِ، سُبْحانَ مَنْ لَبِسَ العِزَّ وَهُوَ لَهُ أَهْلٌ.',100),
+T('salat','صلاة الليلة: ركعتان','في كل ركعة الفاتحة مرة، والكافرون ٣ مرات، والتوحيد مرة. ثم ارفع يديك وقل الدعاء وامسح وجهك.','لا إِلٰهَ إِلّا اللهُ وَحْدَهُ لا شَريكَ لَهُ، لَهُ المُلْكُ وَلَهُ الحَمْدُ، يُحْيي وَيُميتُ، وَيُميتُ وَيُحْيي، وَهُوَ حَيٌّ لا يَموتُ، بِيَدِهِ الخَيْرُ، وَهُوَ عَلى كُلِّ شَيْءٍ قَديرٌ، وَإِلَيْهِ المَصيرُ، وَلا حَوْلَ وَلا قُوَّةَ إِلّا بِاللهِ العَلِيِّ العَظيمِ، اللّٰهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ النَّبِيِّ الأُمِّيِّ.'),
+T('arjuh','دعاء: يا من أرجوه','صباحاً ومساءً، وبعد كل صلاة','يا مَنْ أَرْجوهُ لِكُلِّ خَيْرٍ، وَآمَنُ سَخَطَهُ عِنْدَ كُلِّ شَرٍّ، يا مَنْ يُعْطِي الكَثيرَ بِالقَليلِ، يا مَنْ يُعْطي مَنْ سَأَلَهُ، يا مَنْ يُعْطي مَنْ لَمْ يَسْأَلْهُ وَمَنْ لَمْ يَعْرِفْهُ تَحَنُّنًا مِنْهُ وَرَحْمَةً، أَعْطِني بِمَسْأَلَتي إِيّاكَ جَميعَ خَيْرِ الدُّنْيا وَجَميعَ خَيْرِ الآخِرَةِ، وَاصْرِفْ عَنّي بِمَسْأَلَتي إِيّاكَ جَميعَ شَرِّ الدُّنْيا وَشَرِّ الآخِرَةِ، فَإِنَّهُ غَيْرُ مَنْقوصٍ ما أَعْطَيْتَ، وَزِدْني مِنْ فَضْلِكَ يا كَريمُ.'),
+T('hawaij','دعاء: يا من يملك حوائج السائلين','','يا مَنْ يَمْلِكُ حَوائِجَ السّائِلينَ، وَيَعْلَمُ ضَميرَ الصّامِتينَ، لِكُلِّ مَسْأَلَةٍ مِنْكَ سَمْعٌ حاضِرٌ وَجَوابٌ عَتيدٌ، اللّٰهُمَّ وَمَواعيدُكَ الصّادِقَةُ، وَأَياديكَ الفاضِلَةُ، وَرَحْمَتُكَ الواسِعَةُ، فَأَسْأَلُكَ أَنْ تُصَلِّيَ عَلى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَأَنْ تَقْضِيَ حَوائِجي لِلدُّنْيا وَالآخِرَةِ، إِنَّكَ عَلى كُلِّ شَيْءٍ قَديرٌ.'),
+T('khab','دعاء: خاب الوافدون على غيرك','','خابَ الوافِدونَ عَلى غَيْرِكَ، وَخَسِرَ المُتَعَرِّضونَ إِلّا لَكَ، وَضاعَ المُلِمّونَ إِلّا بِكَ، وَأَجْدَبَ المُنْتَجِعونَ إِلّا مَنِ انْتَجَعَ فَضْلَكَ، بابُكَ مَفْتوحٌ لِلرّاغِبينَ، وَخَيْرُكَ مَبْذولٌ لِلطّالِبينَ، وَفَضْلُكَ مُباحٌ لِلسّائِلينَ، وَنَيْلُكَ مُتاحٌ لِلآمِلينَ، وَرِزْقُكَ مَبْسوطٌ لِمَنْ عَصاكَ، وَحِلْمُكَ مُعْتَرِضٌ لِمَنْ ناواكَ، عادَتُكَ الإِحْسانُ إِلَى المُسيئينَ، وَسَبيلُكَ الإِبْقاءُ عَلَى المُعْتَدينَ، اللّٰهُمَّ فَاهْدِني هُدَى المُهْتَدينَ، وَارْزُقْني اجْتِهادَ المُجْتَهِدينَ، وَلا تَجْعَلْني مِنَ الغافِلينَ المُبْعَدينَ، وَاغْفِرْ لي يَوْمَ الدّينِ.'),
+T('sabr','دعاء: اللهم إني أسألك صبر الشاكرين','','اللّٰهُمَّ إِنّي أَسْأَلُكَ صَبْرَ الشّاكِرينَ لَكَ، وَعَمَلَ الخائِفينَ مِنْكَ، وَيَقينَ العابِدينَ لَكَ، اللّٰهُمَّ أَنْتَ العَلِيُّ العَظيمُ، وَأَنا عَبْدُكَ البائِسُ الفَقيرُ، أَنْتَ الغَنِيُّ الحَميدُ، وَأَنا العَبْدُ الذَّليلُ، اللّٰهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِهِ، وَامْنُنْ بِغِناكَ عَلى فَقْري، وَبِحِلْمِكَ عَلى جَهْلي، وَبِقُوَّتِكَ عَلى ضَعْفي، يا قَوِيُّ يا عَزيزُ، اللّٰهُمَّ صَلِّ عَلى مُحَمَّدٍ وَآلِهِ الأَوْصِياءِ المَرْضِيّينَ، وَاكْفِني ما أَهَمَّني مِنْ أَمْرِ الدُّنْيا وَالآخِرَةِ، يا أَرْحَمَ الرّاحِمينَ.'),
+T('ist70a','استغفار الصباح: ٧٠ مرة','بعد تمام السبعين ارفع يديك وقل: اللّٰهُمَّ اغْفِرْ لي وَتُبْ عَلَيَّ','أَسْتَغْفِرُ اللهَ وَأَتوبُ إِلَيْهِ',70),
+T('ist70b','استغفار المساء: ٧٠ مرة','بعد تمام السبعين ارفع يديك وقل: اللّٰهُمَّ اغْفِرْ لي وَتُبْ عَلَيَّ','أَسْتَغْفِرُ اللهَ وَأَتوبُ إِلَيْهِ',70),
+T('ist100','الاستغفار ١٠٠ مرة','الصيغة الثانية، وتُختم بالصدقة','أَسْتَغْفِرُ اللهَ الَّذي لا إِلٰهَ إِلّا هُوَ وَحْدَهُ لا شَريكَ لَهُ وَأَتوبُ إِلَيْهِ',100),
+T('ist34','الاستغفار ٣٤ مرة','الصيغة الثالثة، لتبلغ ألفاً في الشهر','أَسْتَغْفِرُ اللهَ ذا الجَلالِ وَالإِكْرامِ مِنْ جَميعِ الذُّنوبِ وَالآثامِ',34),
+T('tahlil','التهليل ٣٤ مرة','','لا إِلٰهَ إِلّا اللهُ',34),
+T('tawhid','سورة التوحيد ٣٤ مرة','','﴿قُلْ هُوَ اللهُ أَحَدٌ﴾',34),
+T('suwar','سور القرآن والأذكار','في كل يوم وليلة','الحمد، وآية الكرسي، والكافرون، والتوحيد، والفلق، والناس (ثلاث مرات).\nوقل: سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله العلي العظيم.\nوثلاثاً: اللهم صلّ على محمد وآل محمد.\nوثلاثاً: اللهم اغفر للمؤمنين والمؤمنات.'),
+T('ist400','أستغفر الله وأتوب إليه: ٤٠٠ مرة','تتمّة عمل السور والأذكار','أَسْتَغْفِرُ اللهَ وَأَتوبُ إِلَيْهِ',400)];
+const friday=[
+T('jum','صلاة الجمعة من رجب: ٤ ركعات','بين الظهر والعصر. في كل ركعة الحمد مرة، وآية الكرسي ٧، والتوحيد ٥، ثم الاستغفار ١٠ مرات.','أَسْتَغْفِرُ اللهَ الَّذي لا إِلٰهَ إِلّا هُوَ وَأَسْأَلُهُ التَّوْبَةَ'),
+T('jtw','التوحيد ١٠٠ مرة (يوم الجمعة)','','﴿قُلْ هُوَ اللهُ أَحَدٌ﴾',100)];
+const ragh=T('ragh','صلاة ليلة الرغائب: ١٢ ركعة','بين المغرب والعشاء (ص ٢٠)','في كل ركعة: الحمد، والقدر ٣ مرات، والتوحيد ١٢ مرة.\nثم سلّم وصلِّ على محمد وآله ٧٠ مرة.\nثم اسجد وقل ٧٠ مرة: سُبّوحٌ قُدّوسٌ رَبُّ المَلائِكَةِ وَالرّوحِ.\nثم ارفع رأسك وقل ٧٠ مرة: رَبِّ اغْفِرْ وَارْحَمْ وَتَجاوَزْ عَمّا تَعْلَمُ، إِنَّكَ أَنْتَ العَلِيُّ العَظيمُ.\nثم اسجد أخرى وقل ما قلته في الأولى، واسأل حاجتك.');
+const S=(id,name,sub)=>T(id,name,sub);
+const special={
+13:[S('n13g','ليلة ١٣: الغسل'),S('n13a','ليلة ١٣: صلاة ٤ ركعات','في كل ركعة الحمد مرة والتوحيد ٢٥ مرة'),S('n13b','ليلة ١٣: صلاة ركعتين','الحمد، ويس، والتوحيد مرة (ص ٢١)'),S('n13c','ليلة ١٣: ركعتان أخريان','بعد الحمد: يس، وتبارك الملك، والتوحيد'),S('n13d','ليلة ١٣: أدعية الليلة','ص ٢١ و٢٢'),S('n13z','ليلة ١٣: زيارة أمين الله','ص ٢٣ و٢٤')],
+14:[S('n14','ليلة ١٤: صلاة ٤ ركعات','ركعتين ركعتين: الحمد، ويس، والتوحيد')],
+15:[S('n15x','ليلة ١٥: صلاة ٦ ركعات','ركعتين ركعتين: الحمد، ويس، والتوحيد'),S('n15g','ليلة النصف: الغسل'),S('n15h','ليلة النصف: الإحياء بالعبادة'),S('n15z','ليلة النصف: زيارة الإمام الحسين عليه السلام'),S('n15a','ليلة النصف: صلاة ٣٠ ركعة','الفاتحة مرة والتوحيد ١٠ مرات'),S('n15b','ليلة النصف: صلاة ١٢ ركعة','التفصيل في ص ٢٥ و٢٦'),S('d15g','يوم النصف: الغسل'),S('d15z','يوم النصف: زيارة الإمام الحسين عليه السلام'),S('d15s','يوم النصف: صلاة سلمان'),S('d15a','يوم النصف: صلاة ٤ ركعات ودعاؤها','ص ٢٧'),S('d15d','يوم النصف: دعاء أم داود','ص ٢٨ إلى ٣٢')],
+27:[S('n27a','ليلة المبعث: صلاة ١٢ ركعة ودعاؤها','ص ٣٣'),S('n27g','ليلة المبعث: الغسل'),S('n27z','ليلة المبعث: زيارة رسول الله وأمير المؤمنين'),S('d27g','يوم المبعث: الغسل'),S('d27s','يوم المبعث: الصيام'),S('d27p','يوم المبعث: الإكثار من الصلاة على محمد وآل محمد'),S('d27z','يوم المبعث: زيارة رسول الله صلى الله عليه وآله'),S('d27y','يوم المبعث: زيارة أمير المؤمنين عليه السلام'),S('d27a','يوم المبعث: صلاة ٣٠ ركعة','الفاتحة مرة والتوحيد ١٠ مرات')]};
+
+const PG={ragh:[20],thu:[20],jum:[17],jtw:[16],sawm:[6],salat:[7],arjuh:[8],hawaij:[9],khab:[10],sabr:[11],ist70a:[12],ist70b:[12],ist100:[13],ist34:[14],tahlil:[15],tawhid:[16],suwar:[18],ist400:[18],n13g:[21],n13a:[21],n13b:[21],n13c:[21],n13d:[21,22],n13z:[23,24],n14:[21],n15x:[21],n15g:[25],n15h:[25],n15z:[25],n15a:[25],n15b:[25,26],d15g:[27],d15z:[27],d15s:[27],d15a:[27],d15d:[28,29,30,31,32],n27a:[33],n27g:[33],n27z:[33],d27g:[34],d27s:[34],d27p:[34],d27z:[34],d27y:[34],d27a:[34]};
+function pages(key,label,nums){
+ const b=el('button','open',label);b.id=key;
+ b.onclick=()=>{const box=$('imgs');box.textContent='';for(const n of nums){const i=el('img');i.loading='lazy';i.alt='صفحة '+A(n)+' من الكتيّب';i.src='pages/p-'+String(n).padStart(2,'0')+'.jpg';box.append(i)}
+  box.classList.remove('zoom');$('zoom').textContent='تكبير';$('viewer').hidden=false;$('viewer').scrollTo(0,0);document.body.style.overflow='hidden';$('close').focus();$('close').onclick=()=>{$('viewer').hidden=true;document.body.style.overflow='';const o=$(key);if(o)o.focus({preventScroll:true})}};
+ return b;
+}
+const KEY='rajab1448';
+let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let startStr=(store.settings&&store.settings.start)||'2026-12-11';
+const startDate=()=>{const[y,m,d]=startStr.split('-').map(Number);return new Date(y,m-1,d,12)};
+const dateOf=n=>{const d=startDate();d.setDate(d.getDate()+n-1);return d};
+const todayRaw=()=>{const t=new Date(),s=startDate();return Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(s.getFullYear(),s.getMonth(),s.getDate()))/864e5)+1};
+const clamp=n=>Math.min(30,Math.max(1,n));
+let sel=clamp(todayRaw());
+const firstDow=w=>{for(let n=1;n<=7;n++)if(dateOf(n).getDay()===w)return n};
+function nightSpecial(n){return n===firstDow(5)?'ليلة الرغائب':n===13?'الليلة ١٣، أولى الليالي البيض':n===14?'ليلة ١٤':n===15?'ليلة النصف من رجب':n===27?'ليلة المبعث':''}
+function tasksOf(n){
+ let x=[];
+ if(n===firstDow(5))x.push(ragh);
+ if(n===firstDow(4))x.push(S('thu','صيام أول خميس من رجب','من أعمال الرغائب (ص ٢٠)'));
+ x=x.concat(special[n]||[]);
+ if(dateOf(n).getDay()===5)x=x.concat(friday);
+ return x.concat(daily);
+}
+const rec=n=>store['d'+n]||(store['d'+n]={done:{},counts:{}});
+const remaining=n=>tasksOf(n).filter(t=>!(store['d'+n]&&store['d'+n].done[t.id])).length;
+
+let col=null,dirty=new Set(),timer=null,writing=false,status='محفوظ في هذا الجهاز';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function save(k){persist();if(col){dirty.add(k);clearTimeout(timer);timer=setTimeout(flush,900)}}
+async function flush(){
+ if(writing||!col)return;writing=true;
+ while(dirty.size){const k=dirty.values().next().value;dirty.delete(k);
+  try{await col.doc(k).set(JSON.parse(JSON.stringify(store[k])));status='محفوظ في حسابك'}
+  catch(e){status='تعذّر الحفظ في حسابك، ومحفوظ في هذا الجهاز';break}}
+ writing=false;document.getElementById('saved').textContent=status;
+}
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const open=new Set();
+const fmt=d=>d.toLocaleDateString('ar-BH-u-ca-gregory',{weekday:'long',day:'numeric',month:'long'});
+function render(){
+ const list=tasksOf(sel),left=remaining(sel),r=rec(sel),t=todayRaw();
+ $('dayName').textContent=A(sel)+' رجب'+(sel===t?' (اليوم)':'');
+ $('date').textContent=fmt(dateOf(sel));
+ $('left').textContent=left?A(left):'✓';
+ $('leftSub').textContent=left?'باقي من أعمال هذا اليوم، من أصل '+A(list.length):'تمّت أعمال هذا اليوم، تقبّل الله';
+ $('fill').style.width=(100*(list.length-left)/list.length)+'%';
+ $('prev').disabled=sel===1;$('next').disabled=sel===30;$('start').value=startStr;$('saved').textContent=status;
+ const up=clamp(t+1),b=$('banner');b.textContent='';
+ if(t>=0&&t<30&&nightSpecial(up)){b.hidden=false;
+  b.append(el('div','name','الليلة بعد المغرب: '+nightSpecial(up)));
+  b.append(el('div','sub','أعمالها ضمن يوم '+A(up)+' رجب.'));
+  if(sel!==up){const g=el('button',null,'اعرض أعمالها');g.onclick=()=>{sel=up;render()};b.append(g)}
+ }else b.hidden=true;
+ const box=$('tasks');box.textContent='';
+ for(const k of list){
+  const done=!!r.done[k.id],card=el('article','task'+(done?' done':'')),tick=el('button','tick',done?'✓':'');
+  tick.setAttribute('aria-pressed',done);tick.setAttribute('aria-label','أتممت: '+k.name);
+  tick.onclick=()=>{if(done){delete r.done[k.id];if(k.count)r.counts[k.id]=0}else r.done[k.id]=true;save('d'+sel);render()};
+  const body=el('div');body.append(el('div','name',k.name));
+  if(k.sub)body.append(el('div','sub',k.sub));
+  if(PG[k.id])body.append(pages('pg-'+k.id,'صفحة الكتيّب كاملة',PG[k.id]));
+  if(k.count&&!done){const c=r.counts[k.id]||0,row=el('div','count'),tap=el('button','tap','عدّ');
+   tap.id='tap-'+k.id;
+   tap.onclick=()=>{r.counts[k.id]=c+1;if(c+1>=k.count){r.done[k.id]=true;if(navigator.vibrate)navigator.vibrate(150)}save('d'+sel);render();const n=$('tap-'+k.id);if(n)n.focus({preventScroll:true})};
+   row.append(tap,el('span',null,'باقي '+A(k.count-c)+' من '+A(k.count)));
+   if(c){const z=el('button','reset','صفّر');z.onclick=()=>{r.counts[k.id]=0;save('d'+sel);render()};row.append(z)}
+   body.append(row)}
+  card.append(tick,body);box.append(card);
+ }
+ const g=$('grid');g.textContent='';
+ for(let n=1;n<=30;n++){const l=remaining(n),sp=nightSpecial(n)||special[n];
+  const c=el('button','cell'+(sp?' sp':'')+(l?'':' full')+(n===sel?' sel':''));
+  c.append(el('b',null,A(n)),el('span',null,l?'باقي '+A(l):'تمّ ✓'));
+  c.onclick=()=>{sel=n;render();scrollTo({top:0})};g.append(c)}
+}
+$('zoom').onclick=()=>{const z=$('imgs').classList.toggle('zoom');$('zoom').textContent=z?'تصغير':'تكبير'};
+$('prev').onclick=()=>{sel=clamp(sel-1);render()};
+$('next').onclick=()=>{sel=clamp(sel+1);render()};
+$('start').onchange=e=>{startStr=e.target.value;store.settings={start:startStr};sel=clamp(todayRaw());save('settings');render()};
+$('book').append(pages('book','تصفّح الكتيّب كاملاً (٣٥ صفحة)',Array.from({length:35},(_,i)=>i+1)));
+render();
+(async()=>{
+ if(!window.claude)return;
+ const db=await claude.use('db'),user=await claude.use('user');
+ if(!db||!user)return;
+ const id=await user.id();if(!id)return;
+ col=db.collection('data/users/'+id);
+ col.onSnapshot(s=>{
+  for(const d of s.docs){if(dirty.has(d.id)||writing)continue;const v=JSON.parse(JSON.stringify(d.data()));
+   if(d.id==='settings'){if(v.start){store.settings=v;startStr=v.start}}else store[d.id]={done:v.done||{},counts:v.counts||{}}}
+  status='محفوظ في حسابك';persist();render();
+ },()=>{status='محفوظ في هذا الجهاز';render()});
+})();
+</script>
+
+</body></html>
